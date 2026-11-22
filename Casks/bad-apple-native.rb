@@ -88,7 +88,9 @@ cask "bad-apple-native" do
     air-gap install, seed the model cache before the first query.
 
     This is the native-organs build: the organ layer runs in Rust through the
-    same crates the Coyote organs were ported from — no .cy sources, no ANE
-    bridge, identical semantics.
+    same crates the Coyote organs were ported from — no .cy sources, identical
+    semantics. Neural Engine acceleration is still included via the native
+    Rust/Swift ANE bridge (opt-in through ~/.bad_apple/ane_brain); on machines
+    without an ANE the organs fall back to CPU automatically.
   EOS
 end
