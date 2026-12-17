@@ -1,7 +1,7 @@
 cask "bad-apple" do
-  version "1.0.0"
+  version "1.1.0"
   # Update this sha256 for each release. package_minimal_release.sh prints the final hash.
-  sha256 "ef02aeaf55bb3fe4787244f5613fab8d52eddaed9c540f43b3989f8bccf54e57"
+  sha256 "526b3691dae58f06781f54f3c122ce9361e82999fa078f7087773ac08b55dae4"
 
   url "https://github.com/savageAZfck/bad-apple-releases/releases/download/v#{version}/Bad_Apple-#{version}-unsigned.zip"
   name "Bad Apple"
@@ -79,9 +79,12 @@ cask "bad-apple" do
     quarantine flag during install, but if you see a warning, run:
       xattr -dr com.apple.quarantine "/Applications/Bad Apple.app"
 
-    The system daemons are installed during this cask. The main GPU brain
-    (Qwen3-8B-4bit by default) is downloaded on first use only if you allow
-    downloads in the menu bar or set BADAPPLE_ALLOW_DOWNLOADS=1. For an
-    air-gap install, seed the model cache before the first query.
+    The system daemons, Piper neural voice runtime, and all Tri-Brain
+    weights are installed during this cask. The three brains are:
+      Brain 1: Qwen3-4B on the Neural Engine (reflex + drafter)
+      Brain 2: Qwen3-8B on the GPU (everyday reasoning)
+      Brain 3: Qwen3-14B split across GPU + Neural Engine (hard reasoning)
+    The installer downloads the split weight parts from this release and
+    verifies their SHA-256 checksums. No first-use model download is needed.
   EOS
 end
